@@ -2,7 +2,7 @@ const textDisplay = document.getElementById("text");
 let currentPhrase = [];
 let i = 0;
 let j = 0;
-let loopTime = 150;
+let loopTime = 250;
 let isDeleting = false;
 
 const phrases = [
@@ -28,10 +28,12 @@ function loop() {
   }
   if (j === phrases[i].length) {
     isDeleting = true;
+    loopTime = 100;
   }
 
   if (isDeleting && j === 0) {
     isDeleting = false;
+    loopTime = 250;
     currentPhrase = [];
     i++;
     if (i === phrases.length) {
